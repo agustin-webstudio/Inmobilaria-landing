@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
+@theme {
+  --color-gold-300: #E8C875;
+  --color-gold-400: #C9A84C;
+  --color-gold-500: #A8892E;
+  --color-gold-600: #8B7024;
+  --color-cream-50: #FAFAF8;
+  --color-cream-100: #F5F0E8;
+  --color-cream-200: #EDE8DC;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAF8;
+  --foreground: #0A0A0A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #A8892E 0%, #C9A84C 40%, #E8C875 60%, #C9A84C 80%, #A8892E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-shimmer {
+  background: linear-gradient(135deg, #A8892E 0%, #C9A84C 40%, #F5DEB3 50%, #C9A84C 60%, #A8892E 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+.section-divider {
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+  height: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8892E;
 }
